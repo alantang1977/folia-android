@@ -15,6 +15,8 @@ import {
 import { BASE_DUAL_THEME } from '../../services/baseThemes';
 import type { ThemeCacheSongKey } from '../../services/themeCache';
 import { useThemeQuickEditorStore } from '../../stores/useThemeQuickEditorStore';
+import { useThemeSettingsStore } from '../../stores/useThemeSettingsStore';
+import { applyAiThemeDecorationPreference } from '../../utils/aiThemeDecorations';
 import type { VisualizerTuningBundle } from '../visualizer/tuningRegistry';
 import type { VisualizerBackgroundConfig } from '../visualizer/backgrounds/definition';
 import StudioWindow from '../shared/StudioWindow';
@@ -86,6 +88,8 @@ const ThemePark: React.FC<ThemeParkProps> = ({
     onSaveAiTheme,
 }) => {
     const { t } = useTranslation();
+    const aiThemeWordColorsEnabled = useThemeSettingsStore(state => state.aiThemeWordColorsEnabled);
+    const aiThemeLyricsIconsEnabled = useThemeSettingsStore(state => state.aiThemeLyricsIconsEnabled);
     // The app's own theme colours the window; the sample alone shows the theme being edited.
     const { theme: appTheme } = useSettingsKitTheme();
     const [isPaused, setIsPaused] = useState(false);
@@ -131,19 +135,19 @@ const ThemePark: React.FC<ThemeParkProps> = ({
     const recommendedColors = useThemeRecommendedColors(baseTheme, coverUrl, 4);
 
     const previewTheme = useMemo<DualTheme>(() => ({
-        light: {
+        light: applyAiThemeDecorationPreference({
             ...safeDraft.light,
             fontStyle: lyricsFontStyle,
             fontWeight: lyricsFontWeight ?? undefined,
             fontFamily: lyricsCustomFontFamily ?? undefined,
-        },
-        dark: {
+        }, aiThemeWordColorsEnabled, aiThemeLyricsIconsEnabled),
+        dark: applyAiThemeDecorationPreference({
             ...safeDraft.dark,
             fontStyle: lyricsFontStyle,
             fontWeight: lyricsFontWeight ?? undefined,
             fontFamily: lyricsCustomFontFamily ?? undefined,
-        },
-    }), [safeDraft, lyricsCustomFontFamily, lyricsFontStyle, lyricsFontWeight]);
+        }, aiThemeWordColorsEnabled, aiThemeLyricsIconsEnabled),
+    }), [safeDraft, lyricsCustomFontFamily, lyricsFontStyle, lyricsFontWeight, aiThemeWordColorsEnabled, aiThemeLyricsIconsEnabled]);
 
     const isNameValid = isDualThemeNameValid(draft);
 

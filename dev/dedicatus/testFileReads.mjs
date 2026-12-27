@@ -11,6 +11,7 @@ export const TEST_READ_KINDS = ['data', 'execute', 'contract'];
 
 /** @type {{ file: string, kind: 'data' | 'execute' | 'contract', reads: string }[]} */
 export const TEST_FILE_READS = [
+    { file: 'test/unit/buildContributors.test.ts', kind: 'data', reads: 'CONTRIBUTORS.md 的贡献者表和 .all-contributorsrc，核对构建期注入的姓名、账号、资料链接和头像' },
     { file: 'test/unit/dedicatus/contracts/appearanceConfig.test.ts', kind: 'contract', reads: 'D511/D512：visualConfigTransfer.ts 的 import 行，找出外观类 store，再核对它们的存储键都登记了去向' },
     { file: 'test/unit/dedicatus/contracts/builtinSourceKeys.test.ts', kind: 'contract', reads: 'D507：各平台主进程文件里的会话键常量，核对 builtinSources.cjs 的 storeKeys 和它们一致' },
     { file: 'test/unit/dedicatus/contracts/cacheCategories.test.ts', kind: 'contract', reads: 'D509：resourceKeys.ts 的 SongResourceKind，核对每种资源键都有分表和清理分类' },
@@ -34,6 +35,7 @@ export const TEST_FILE_READS = [
     { file: 'test/unit/electron/koffiBundle.test.ts', kind: 'data', reads: 'package-lock.json，核对 macOS 打包按架构选中锁定版本的 koffi 包' },
     { file: 'test/unit/electron/linuxDesktopIntegration.test.ts', kind: 'data', reads: 'package.json 的打包配置和 packaging/ 下的 .desktop、PKGBUILD、.SRCINFO、update.sh，核对 StartupWMClass、校验和与 strip/debug 选项' },
     { file: 'test/unit/electron/macWallpaperController.test.ts', kind: 'data', reads: '测试里壁纸控制器写进临时目录的 Dock 恢复标记文件，核对记下了原来的两个值' },
+    { file: 'test/unit/electron/updateLog.test.ts', kind: 'data', reads: '测试里更新日志写进临时目录的 updater.log 和满了以后挪开的 updater.old.log，核对内容和换文件' },
     { file: 'test/unit/electron/videoExportFileWriter.test.ts', kind: 'data', reads: '测试里导出写入器写进临时目录的目标文件，核对字节和何时替换旧文件' },
     { file: 'test/unit/electron/videoExportMp4.test.ts', kind: 'data', reads: '测试自己写进临时目录、经 finalizeVideoExportFile 改过的 MP4，取回字节核对' },
     { file: 'test/unit/electron/windowRebuildHandoff.test.ts', kind: 'execute', reads: 'electron/main.cjs 的 rebuildMainWindowWithPlaybackHandoff、pauseExternalPlayersNobodyFollows 函数体和 recreateMainWindowWithTransparencyMode 的开头，取出来用替身执行，看重建前先向页面要播放交接、下一个窗口没东西可恢复时暂停窗口外的播放器' },

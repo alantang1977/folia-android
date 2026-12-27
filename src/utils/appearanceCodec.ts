@@ -65,12 +65,14 @@ const compressClassic = (t: any): any => ({
     bfm: t.breathingFloatMultiplier,
     ull: t.useLegacyLayout,
     cws: t.wordSpacing,
+    hw: (t as { handwriting?: boolean }).handwriting,
 });
 const decompressClassic = (o: any): any => ({
     enableWordRotation: o.ewr !== undefined ? o.ewr : true,
     breathingFloatMultiplier: o.bfm !== undefined ? o.bfm : 1,
     useLegacyLayout: o.ull,
     wordSpacing: o.cws,
+    handwriting: (o as { hw?: unknown }).hw === true,
 });
 
 const compressCadenza = (t: any): any => ({
@@ -79,6 +81,7 @@ const compressCadenza = (t: any): any => ({
     ma: t.motionAmount,
     gi: t.glowIntensity,
     bi: t.beamIntensity,
+    hw: (t as { handwriting?: boolean }).handwriting,
 });
 const decompressCadenza = (o: any): any => ({
     fontScale: o.cfs !== undefined ? o.cfs : 1.12,
@@ -86,6 +89,7 @@ const decompressCadenza = (o: any): any => ({
     motionAmount: o.ma !== undefined ? o.ma : 1,
     glowIntensity: o.gi !== undefined ? o.gi : 1,
     beamIntensity: o.bi !== undefined ? o.bi : 0,
+    handwriting: (o as { hw?: unknown }).hw === true,
 });
 
 const compressPartita = (t: any): any => ({
@@ -93,12 +97,14 @@ const compressPartita = (t: any): any => ({
     usl: t.useSemanticLayout,
     smi: t.staggerMin,
     sma: t.staggerMax,
+    hw: (t as { handwriting?: boolean }).handwriting,
 });
 const decompressPartita = (o: any): any => ({
     showGuideLines: o.sgl !== undefined ? o.sgl : true,
     useSemanticLayout: o.usl !== undefined ? o.usl : true,
     staggerMin: o.smi !== undefined ? o.smi : 20,
     staggerMax: o.sma !== undefined ? o.sma : 100,
+    handwriting: (o as { hw?: unknown }).hw === true,
 });
 
 const compressFume = (t: any): any => ({
@@ -110,6 +116,7 @@ const compressFume = (t: any): any => ({
     csp: t.cameraSpeed,
     gi: t.glowIntensity,
     hs: t.heroScale,
+    hw: (t as { handwriting?: boolean }).handwriting,
 });
 const decompressFume = (o: any): any => ({
     hidePrintSymbols: o.hps !== undefined ? o.hps : false,
@@ -120,6 +127,7 @@ const decompressFume = (o: any): any => ({
     cameraSpeed: o.csp !== undefined ? o.csp : 1,
     glowIntensity: o.gi !== undefined ? o.gi : 1,
     heroScale: o.hs !== undefined ? o.hs : 1,
+    handwriting: (o as { hw?: unknown }).hw === true,
 });
 
 const compressCladdagh = (tuning: unknown) => {
@@ -659,6 +667,10 @@ export const compressConfig = (config: any): string => {
     if (config.songThemeAutoGenerateEnabled !== undefined) minified.stag = config.songThemeAutoGenerateEnabled;
     if (config.themeGenerationSource !== undefined) minified.tgs = config.themeGenerationSource;
     if (config.followSystemTheme !== undefined) minified.fst = config.followSystemTheme;
+    // The old combined switch is still accepted and both new switches take precedence over it.
+    if ((config as ConfigFields).aiThemeDecorationsEnabled !== undefined) (minified as ConfigFields).atd = (config as ConfigFields).aiThemeDecorationsEnabled;
+    if ((config as ConfigFields).aiThemeWordColorsEnabled !== undefined) (minified as ConfigFields).atwc = (config as ConfigFields).aiThemeWordColorsEnabled;
+    if ((config as ConfigFields).aiThemeLyricsIconsEnabled !== undefined) (minified as ConfigFields).atli = (config as ConfigFields).aiThemeLyricsIconsEnabled;
     if (config.stageTrackPillMode !== undefined) minified.stp = config.stageTrackPillMode;
     if (config.stageTrackPillTimeoutSec !== undefined) minified.stpt = config.stageTrackPillTimeoutSec;
     if (config.stageTrackPillOnHome !== undefined) minified.stph = config.stageTrackPillOnHome;
@@ -730,6 +742,9 @@ export const decompressConfig = (str: string): any => {
         || parsed.snt !== undefined
         || parsed.smb !== undefined
         || parsed.fst !== undefined
+        || (parsed as { atd?: unknown }).atd !== undefined
+        || (parsed as { atwc?: unknown }).atwc !== undefined
+        || (parsed as { atli?: unknown }).atli !== undefined
         // The now playing card's three keys. Listed like the rest so a hand-written JSON that only
         // carries the card is still recognised as the minified shape rather than falling through to
         // the long-name branch, where none of them is a valid key.
@@ -819,6 +834,12 @@ export const decompressConfig = (str: string): any => {
         if (parsed.stag !== undefined) decompressed.songThemeAutoGenerateEnabled = parsed.stag;
         if (parsed.tgs !== undefined) decompressed.themeGenerationSource = parsed.tgs;
         if (parsed.fst !== undefined) decompressed.followSystemTheme = parsed.fst;
+        const atd: unknown = (parsed as { atd?: unknown }).atd;
+        if (atd !== undefined) (decompressed as Record<string, unknown>).aiThemeDecorationsEnabled = atd;
+        const atwc: unknown = (parsed as { atwc?: unknown }).atwc;
+        if (atwc !== undefined) (decompressed as Record<string, unknown>).aiThemeWordColorsEnabled = atwc;
+        const atli: unknown = (parsed as { atli?: unknown }).atli;
+        if (atli !== undefined) (decompressed as Record<string, unknown>).aiThemeLyricsIconsEnabled = atli;
         if (parsed.stp !== undefined) decompressed.stageTrackPillMode = parsed.stp;
         if (parsed.stpt !== undefined) decompressed.stageTrackPillTimeoutSec = parsed.stpt;
         if (parsed.stph !== undefined) decompressed.stageTrackPillOnHome = parsed.stph;
@@ -852,6 +873,7 @@ export const decompressConfig = (str: string): any => {
             'pendoloTuning', 'sonnetTuning', 'smartBeat', 'temperaTuning', 'lumiereTuning', 'foliumParams',
             'urlBackgroundList', 'urlBackgroundSelectedId',
             'songThemeAutoSwitchEnabled', 'songThemeAutoGenerateEnabled', 'themeGenerationSource', 'followSystemTheme',
+            'aiThemeDecorationsEnabled', 'aiThemeWordColorsEnabled', 'aiThemeLyricsIconsEnabled',
             'stageTrackPillMode', 'stageTrackPillTimeoutSec', 'stageTrackPillOnHome', 'stageTrackPillPosition',
             'stageTrackPillInObs',
             'libraryWallStackEdges',

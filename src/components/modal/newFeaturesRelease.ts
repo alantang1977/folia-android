@@ -1,4 +1,4 @@
-import { FolderCog, LifeBuoy, PanelsLeftBottom, Puzzle, Sparkles, Terminal } from 'lucide-react';
+import { Images, Languages, Palette, PenLine, Snowflake } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 // src/components/modal/newFeaturesRelease.ts
@@ -18,14 +18,13 @@ type NewFeaturesRelease = {
 
 // Defines the current release's cards; their localized text lives under i18nKey in every locale.
 export const NEW_FEATURES_RELEASE: NewFeaturesRelease = {
-    i18nKey: 'releaseNotes.v0_8_4',
-    majorUpdate: { codename: 'Fresco', servicePack: 1 },
+    i18nKey: 'releaseNotes.v0_8_6',
+    majorUpdate: { codename: 'Neve', servicePack: 1 },
     features: [
-        { id: 'communitySources', icon: Puzzle },
-        { id: 'lyricFallback', icon: LifeBuoy },
-        { id: 'localLibrary', icon: FolderCog },
-        { id: 'tune', icon: Terminal },
-        { id: 'bravaisHome', icon: PanelsLeftBottom },
-        { id: 'moreDetails', icon: Sparkles },
+        { id: 'miroSnow', icon: Snowflake },
+        { id: 'miroTranslation', icon: Languages },
+        { id: 'miroColors', icon: Palette },
+        { id: 'nebbiaGlass', icon: PenLine },
+        { id: 'modPreview', icon: Images },
     ],
 };
